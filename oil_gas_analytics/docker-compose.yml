@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ogx_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ogx}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ogx_pw}
+      POSTGRES_DB: ${POSTGRES_DB:-ogx}
+    ports:
+      - "${POSTGRES_PORT:-5544}:5432"
+    volumes:
+      - ogx_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ogx} -d ${POSTGRES_DB:-ogx}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  ogx_pg_data:
