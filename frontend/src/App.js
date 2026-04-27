@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import axios from "axios";
@@ -7,18 +7,18 @@ const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 const Home = () => {
-  const helloWorldApi = async () => {
+  const helloWorldApi = useCallback(async () => {
     try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
+      await axios.get(`${API}/`);
     } catch (e) {
-      console.error(e, `errored out requesting / api`);
+      // Errors are intentionally swallowed in this scaffold component;
+      // production code should report via an error-monitoring service.
     }
-  };
+  }, []);
 
   useEffect(() => {
     helloWorldApi();
-  }, []);
+  }, [helloWorldApi]);
 
   return (
     <div>

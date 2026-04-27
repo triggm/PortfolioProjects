@@ -88,9 +88,8 @@ if (isDevServer) {
     webpackConfig = withVisualEdits(webpackConfig);
   } catch (err) {
     if (err.code === 'MODULE_NOT_FOUND' && err.message.includes('@emergentbase/visual-edits/craco')) {
-      console.warn(
-        "[visual-edits] @emergentbase/visual-edits not installed — visual editing disabled."
-      );
+      // Optional package not installed — visual editing silently disabled.
+      // Do not log to keep the production build output clean.
     } else {
       throw err;
     }
